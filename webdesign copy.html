@@ -467,7 +467,7 @@
                     <li><a href="#">Home</a></li>
                     <li><a href="#">Projects</a></li>
                     <li><a href="#">About</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="#" id="openContact">Contact</a></li>
                 </ul>
             </div>
 
@@ -491,6 +491,65 @@
 
     </div>
 </footer>
+
+<!-- CONTACT OVERLAY -->
+<div id="contactOverlay" class="contact-overlay">
+
+    <div class="contact-wrapper">
+
+        <!-- LEFT INFO -->
+        <div class="contact-left">
+            <h1>Contact us</h1>
+
+            <div class="contact-info">
+                <div>
+                    <small>OUR ADDRESS</small>
+                    <p>
+                        3-1-3 Uchihiranomachi<br>
+                        Chuo-ku, Osaka 540-0037<br>
+                        Japan  
+                    </p>
+                </div>
+
+                <div>
+                    <small>OUR CONTACTS</small>
+                    <p>
+                        feedback@capcom.com<br>
+                        TEL : 81(6)6920-3600
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="contact-form-box">
+
+            <button class="close-btn" id="closeContact">&times;</button>
+
+            <h5>FEEDBACK FORM</h5>
+
+            <form>
+                <input type="text" placeholder="Name">
+                <input type="email" placeholder="E-mail">
+                <input type="text" placeholder="Phone">
+                <textarea rows="4" placeholder="Message"></textarea>
+
+                <div class="form-footer">
+                    <label class="upload">
+                        <input type="file" hidden>
+                        Upload file
+                    </label>
+
+                    <button type="submit">SEND MESSAGE</button>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
 
     <!-- JS -->
    <!--script src="assets/bootstrap/js/jquery.min.js"></script-->

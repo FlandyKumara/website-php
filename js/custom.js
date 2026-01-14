@@ -1,4 +1,4 @@
-
+// ===== SMOOTH SCROLL BEGIN HUNT BUTTON =====
 document.addEventListener('DOMContentLoaded', function () {
     const btn = document.querySelector('.begin-hunt-btn');
     if (!btn) return;
@@ -67,67 +67,67 @@ if (beginBtn) {
 // ===== WEAPON USAGE CHART =====
 document.addEventListener("DOMContentLoaded", function () {
 
-    const weaponChartCanvas = document.getElementById("weaponChart");
+    const ctx = document.getElementById("weaponChart");
+    if (!ctx) return;
 
-    // CEK dulu canvas ada atau tidak
-    if (weaponChartCanvas) {
+    fetch("chart/get_weapon_data.php")
+        .then(response => response.json())
+        .then(data => {
 
-        new Chart(weaponChartCanvas, {
-            type: 'bar',
-            data: {
-                labels: [
-                    'Long Sword',
-                    'Great Sword',
-                    'Bow',
-                    'Charge Blade'
-                ],
-                datasets: [{
-                    label: 'Usage (%)',
-                    data: [80, 65, 50, 40],
-                    backgroundColor: [
-                        '#ff6600',
-                        '#cc3300',
-                        '#ff9933',
-                        '#ff3300'
-                    ],
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        labels: {
-                            color: '#ffffff'
-                        }
-                    }
+            console.log("DATA DARI PHP:", data); // Debugging line
+
+            const labels = data.map(item => item.weapon_name);
+            const values = data.map(item => item.usage_percent);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Usage (%)',
+                        data: values,
+                        backgroundColor: [
+                            '#ff6600',
+                            '#cc3300',
+                            '#ff9933',
+                            '#ff3300'
+                        ],
+                        borderRadius: 6
+                    }]
                 },
-                scales: {
-                    x: {
-                        ticks: {
-                            color: '#ffffff'
-                        },
-                        grid: {
-                            color: 'rgba(255,255,255,0.1)'
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            color: '#ffffff'
-                        },
-                        grid: {
-                            color: 'rgba(255,255,255,0.1)'
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 10
+                            }
                         }
                     }
                 }
-            }
+            });
+
+        })
+        .catch(error => {
+            console.error("FETCH ERROR:", error);
         });
 
-    }
-
 });
+
+setInterval(() => {
+    fetch("chart/get_weapon_data.php")
+        .then(res => res.json())
+        .then(data => {
+            chart.data.labels = data.map(d => d.weapon_name);
+            chart.data.datasets[0].data = data.map(d => d.usage_percent);
+            chart.update();
+        });
+}, 5000); // tiap 5 detik
+
+
 
 // ===== BLOG CAROUSEL MULTI ITEM =====
 $('#blogCarousel').on('slide.bs.carousel', function (e) {
@@ -212,5 +212,31 @@ document.addEventListener("DOMContentLoaded", function () {
             smoothScrollTo(contactSection, 1100);
         });
     }
+
+});
+
+// ===== CONTACT OVERLAY =====
+document.addEventListener("DOMContentLoaded", function () {
+
+    const openBtn = document.getElementById("openContact");
+    const closeBtn = document.getElementById("closeContact");
+    const overlay = document.getElementById("contactOverlay");
+
+    if (!openBtn || !closeBtn || !overlay) return;
+
+    openBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        overlay.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", function () {
+        overlay.style.display = "none";
+    });
+
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) {
+            overlay.style.display = "none";
+        }
+    });
 
 });
